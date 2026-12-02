@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#3e2723">
+    <title>Тёплая чашка — уютная кофейня</title>
+    <style>
+        /* CSS Variables для лёгкой кастомизации */
+        :root {
+            --primary: #6f4e37;
+            --secondary: #d4a574;
+            --bg-light: #fff8f0;
+            --bg-dark: #3e2723;
+            --text-dark: #3e2723;
+            --text-light: #fff8f0;
+            --shadow: rgba(111,78,55,0.15);
+            --transition: 0.3s ease;
+        }
+
+        /* Тёмная тема */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-light: #1a1a1a;
+                --text-dark: #f5f5f5;
+                --shadow: rgba(0,0,0,0.3);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Safe area для iPhone с вырезом */
+        @supports (padding: max(0px)) {
+            header {
+                padding-left: max(40px, env(safe-area-inset-left));
+                padding-right: max(40px, env(safe-area-inset-right));
+            }
+            footer {
+                padding-bottom: max(25px, env(safe-area-inset-bottom));
+            }
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--bg-dark));
+            color: var(--text-light);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: padding var(--transition);
+        }
+
+        .logo {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .logo span { color: var(--secondary); }
+
+        /* Бургер-меню */
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 101;
+        }
+        .burger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-light);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: clamp(0.9rem, 2vw, 0.95rem);
+            transition: color var(--transition);
+            padding: 8px 0;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width var(--transition);
+        }
+
+        nav a:hover::after,
+        nav a:focus::after {
+            width: 100%;
+        }
+
+        nav a:focus {
+            outline: 2px solid var(--secondary);
+            outline-offset: 4px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 90vh;
+            background: linear-gradient(rgba(62,39,35,0.6), rgba(62,39,35,0.6)),
+                        radial-gradient(circle at 30% 50%, #8b5a2b, var(--bg-dark));
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: clamp(20px, 5vw, 40px);
+        }
+
+        .hero-icon {
+            font-size: clamp(3em, 10vw, 5em);
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: clamp(12px, 3vw, 14px) clamp(25px, 5vw, 35px);
+            background: var(--secondary);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            transition: transform var(--transition), background var(--transition);
+            will-change: transform;
+        }
+
+        .btn:hover,
+        .btn:focus {
+            background: #e6b98a;
+            transform: translateY(-3px);
+        }
+
+        .btn:focus {
+            outline: 3px solid var(--text-light);
+            outline-offset: 3px;
+        }
+
+        /* Секции */
+        section {
+            padding: clamp(40px, 8vw, 80px) clamp(20px, 5vw, 40px);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: clamp(30px, 6vw, 50px);
+            color: var(--primary);
+        }
+
+        /* Меню */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: clamp(15px, 3vw, 25px);
+        }
+
+        .menu-card {
+            background: var(--bg-light);
+            border-radius: 15px;
+            padding: clamp(20px, 4vw, 30px) clamp(15px, 3vw, 20px);
+            text-align: center;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: transform var(--transition);
+            will-change: transform;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .menu-card .icon {
+            font-size: clamp(2.5em, 6vw, 3em);
+            margin-bottom: 15px;
+        }
+
+        .menu-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+        }
+
+        .menu-card p {
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            margin-bottom: 15px;
+        }
+
+        .menu-card .price {
+            display: inline-block;
+            margin-top: 15px;
+            background: var(--secondary);
+            color: var(--text-dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        /* О нас */
+        .about {
+            background: #f5e6d3;
+            max-width: 100%;
+            padding: clamp(40px, 8vw, 80px) clamp(20px, 5vw, 40px);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .about {
+                background: #2a2a2a;
+            }
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+        }
+
+        /* Контакты */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+            gap: clamp(20px, 4vw, 30px);
+            text-align: center;
+        }
+
+        .contact-item .icon {
+            font-size: clamp(2em, 5vw, 2.5em);
+            margin-bottom: 15px;
+        }
+
+        .contact-item h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+        }
+
+        .contact-item p {
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        /* Футер */
+        footer {
+            background: var(--bg-dark);
+            color: var(--secondary);
+            text-align: center;
+            padding: 25px;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+        }
+
+        /* Мобильная версия */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--bg-dark);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+                transition: right var(--transition);
+                box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav a {
+                font-size: 1.2rem;
+            }
+
+            .burger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+            .burger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .burger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+
+            .hero {
+                min-height: 80vh;
+            }
+        }
+
+        /* Очень маленькие экраны */
+        @media (max-width: 400px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Отключение анимаций для пользователей, которые предпочитают */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* Печать */
+        @media print {
+            header, .btn, .burger {
+                display: none;
+            }
+            .hero {
+                min-height: auto;
+                background: white;
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">☕ Тёплая <span>чашка</span></div>
+        <div class="burger" id="burger" aria-label="Открыть меню" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav id="nav">
+            <a href="#menu">Меню</a>
+            <a href="#about">О нас</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-icon">☕</div>
+        <h1>Добро пожаловать в «Тёплую чашку»</h1>
+        <p>Место, где время замедляется, а кофе становится вкуснее. Свежая обжарка, домашняя выпечка и уютная атмосфера каждый день.</p>
+        <a href="#menu" class="btn">Посмотреть меню</a>
+    </section>
+
+    <section id="menu">
+        <h2>Наше меню</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="icon">☕</div>
+                <h3>Эспрессо</h3>
+                <p>Крепкий и насыщенный, из зёрен свежей обжарки.</p>
+                <div class="price">150 ₽</div>
+            </div>
+            <div class="menu-card">
+                <div class="icon">🥛</div>
+                <h3>Капучино</h3>
+                <p>Нежная молочная пенка и идеальный баланс вкуса.</p>
+                <div class="price">220 ₽</div>
+            </div>
+            <div class="menu-card">
+                <div class="icon">🍫</div>
+                <h3>Раф</h3>
+                <p>Сливочный, ванильный, с лёгкой карамельной ноткой.</p>
+                <div class="price">260 ₽</div>
+            </div>
+            <div class="menu-card">
+                <div class="icon">🥐</div>
+                <h3>Круассан</h3>
+                <p>Свежая выпечка каждое утро от нашего пекаря.</p>
+                <div class="price">180 ₽</div>
+            </div>
+            <div class="menu-card">
+                <div class="icon">🍰</div>
+                <h3>Чизкейк</h3>
+                <p>Классический нью-йоркский, с ягодным соусом.</p>
+                <div class="price">290 ₽</div>
+            </div>
+            <div class="menu-card">
+                <div class="icon">🍵</div>
+                <h3>Матча латте</h3>
+                <p>Японский зелёный чай с мягким молоком.</p>
+                <div class="price">280 ₽</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>О нас</h2>
+        <div class="about-content">
+            <p>«Тёплая чашка» — это больше, чем кофейня. Это место, где можно спрятаться от городской суеты, встретиться с друзьями или просто побыть наедине с книгой.</p>
+            <p>Мы сами обжариваем зёрна, печём круассаны по утрам и знаем каждого гостя по имени. Приходите — и вы почувствуете разницу.</p>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <h2>Как нас найти</h2>
+        <div class="contacts-grid">
+            <div class="contact-item">
+                <div class="icon">📍</div>
+                <h3>Адрес</h3>
+                <p>ул. Кофейная, 12<br>Москва</p>
+            </div>
+            <div class="contact-item">
+                <div class="icon">🕐</div>
+                <h3>Часы работы</h3>
+                <p>Пн–Пт: 8:00 – 22:00<br>Сб–Вс: 9:00 – 23:00</p>
+            </div>
+            <div class="contact-item">
+                <div class="icon">📞</div>
+                <h3>Телефон</h3>
+                <p>+7 (999) 123-45-67</p>
+            </div>
+            <div class="contact-item">
+                <div class="icon">✉️</div>
+                <h3>Почта</h3>
+                <p>hello@warmcup.ru</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 «Тёплая чашка». Сварено с любовью ❤️
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('nav');
+
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                burger.classList.remove('active');
+                nav.classList.remove('active');
+            });
+        });
+
+        // Закрытие меню по Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && nav.classList.contains('active')) {
+                burger.classList.remove('active');
+                nav.classList.remove('active');
+            }
+        });
+
+        // Доступность бургера с клавиатуры
+        burger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                burger.click();
+            }
+        });
+    </script>
+
+</body>
+</html>
